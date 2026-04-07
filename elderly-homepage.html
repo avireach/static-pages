@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CareConnect Mobile</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#f8fafc;--bg2:#f1f5f9;--bg3:#e2e8f0;
+  --navy:#1e3a5f;--navy-l:#2d5a8e;
+  --teal:#0d9488;--teal-l:#14b8a6;--teal-d:#0f766e;
+  --amber:#f59e0b;--amber-l:#fbbf24;
+  --orange:#f97316;
+  --green:#16a34a;--red:#dc2626;
+  --text:#1e293b;--text2:#475569;--text3:#94a3b8;
+  --white:#fff;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;font-size:17px}
+a{text-decoration:none;color:inherit}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:14px 40px;display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,0.95);backdrop-filter:blur(20px);border-bottom:1px solid var(--bg3);box-shadow:0 1px 12px rgba(0,0,0,0.06)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--navy)}
+.logo svg{width:34px;height:34px;flex-shrink:0}
+.logo span{color:var(--teal)}
+.nav-links{display:flex;gap:28px;align-items:center}
+.nav-links a{font-size:15px;font-weight:500;color:var(--text2);transition:color .2s}
+.nav-links a:hover{color:var(--teal)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 26px;border-radius:50px;font-weight:700;font-size:15px;border:none;cursor:pointer;transition:all .3s;justify-content:center}
+.btn-primary{background:linear-gradient(135deg,var(--teal),var(--teal-d));color:var(--white);box-shadow:0 4px 16px rgba(13,148,136,0.35)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(13,148,136,0.5)}
+.btn-outline{background:transparent;border:2px solid var(--teal);color:var(--teal)}
+.btn-outline:hover{background:rgba(13,148,136,0.08)}
+.btn-amber{background:linear-gradient(135deg,var(--amber),#d97706);color:var(--white);box-shadow:0 4px 16px rgba(245,158,11,0.35)}
+.btn-amber:hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(245,158,11,0.5)}
+.btn-white{background:var(--white);color:var(--navy);box-shadow:0 2px 12px rgba(0,0,0,0.1)}
+.btn-white:hover{transform:translateY(-2px);box-shadow:0 6px 20px rgba(0,0,0,0.15)}
+.nav-toggle{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.nav-toggle span{display:block;width:22px;height:2px;background:var(--text2);border-radius:2px;transition:all .3s}
+.nav-toggle.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.nav-toggle.open span:nth-child(2){opacity:0}
+.nav-toggle.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.nav-mobile{display:none;position:fixed;top:64px;left:0;right:0;background:var(--white);border-bottom:1px solid var(--bg3);padding:20px;flex-direction:column;gap:14px;z-index:99;box-shadow:0 8px 24px rgba(0,0,0,0.1)}
+.nav-mobile.open{display:flex}
+.nav-mobile a{font-size:16px;font-weight:500;color:var(--text2);padding:8px 0;border-bottom:1px solid var(--bg3)}
+.nav-mobile .btn{margin-top:4px;width:100%}
+
+/* HERO */
+.hero{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:100px 40px 60px;position:relative;overflow:hidden;background:linear-gradient(160deg,#f0fdfa 0%,#f8fafc 50%,#fefce8 100%)}
+.hero::before{content:'';position:absolute;top:-100px;right:-200px;width:700px;height:700px;background:radial-gradient(circle,rgba(13,148,136,0.08),transparent 70%);pointer-events:none}
+.hero::after{content:'';position:absolute;bottom:-100px;left:-100px;width:500px;height:500px;background:radial-gradient(circle,rgba(245,158,11,0.06),transparent 70%);pointer-events:none}
+.hero-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;width:100%;position:relative;z-index:2}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 18px;border-radius:50px;background:rgba(13,148,136,0.1);border:1px solid rgba(13,148,136,0.25);font-size:13px;font-weight:600;color:var(--teal);margin-bottom:24px}
+.hero-badge .dot{width:8px;height:8px;border-radius:50%;background:var(--green);flex-shrink:0;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.hero h1{font-size:clamp(32px,4.5vw,52px);font-weight:900;line-height:1.15;margin-bottom:20px;color:var(--navy)}
+.hero h1 .highlight{color:var(--teal)}
+.hero p{font-size:clamp(16px,2vw,19px);color:var(--text2);line-height:1.75;margin-bottom:36px;max-width:520px}
+.hero-buttons{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:40px}
+.hero-buttons .btn{padding:16px 32px;font-size:16px}
+.hero-trust{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.trust-pill{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--text3)}
+.trust-pill .icon{font-size:16px}
+.hero-visual{display:flex;justify-content:center;align-items:center}
+.hero-card{background:var(--white);border-radius:28px;padding:32px;box-shadow:0 20px 60px rgba(0,0,0,0.1);max-width:340px;width:100%}
+.hero-card-header{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.hero-card-header .avatar{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--teal-d));display:flex;align-items:center;justify-content:center;font-size:22px;color:var(--white);flex-shrink:0}
+.hero-card-header .info strong{display:block;font-size:15px;color:var(--navy)}
+.hero-card-header .info span{font-size:13px;color:var(--text3)}
+.card-status{display:flex;flex-direction:column;gap:10px}
+.status-row{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;background:var(--bg)}
+.status-row .s-icon{font-size:18px;flex-shrink:0}
+.status-row .s-text strong{display:block;font-size:13px;font-weight:600;color:var(--navy)}
+.status-row .s-text span{font-size:11px;color:var(--text3)}
+.status-row .s-badge{margin-left:auto;padding:3px 10px;border-radius:20px;font-size:10px;font-weight:700}
+.badge-green{background:rgba(22,163,74,0.1);color:var(--green)}
+.badge-amber{background:rgba(245,158,11,0.1);color:var(--amber)}
+.badge-teal{background:rgba(13,148,136,0.1);color:var(--teal)}
+.hero-stats{background:var(--bg2);border-radius:28px;padding:24px;margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.h-stat{text-align:center}
+.h-stat-num{font-size:24px;font-weight:800;color:var(--navy)}
+.h-stat-num .accent{color:var(--teal)}
+.h-stat-label{font-size:11px;color:var(--text3);margin-top:3px;line-height:1.4}
+
+/* TRUST BAR */
+.trust-bar{padding:28px 40px;background:var(--navy);text-align:center}
+.trust-bar p{font-size:11px;color:rgba(255,255,255,0.5);letter-spacing:2px;font-weight:600;margin-bottom:16px}
+.trust-logos{display:flex;justify-content:center;gap:40px;align-items:center;flex-wrap:wrap;opacity:0.7}
+.trust-logos span{font-size:13px;font-weight:700;color:rgba(255,255,255,0.7);letter-spacing:1px}
+
+/* SECTION COMMON */
+.section-label{font-size:12px;font-weight:700;letter-spacing:3px;color:var(--teal);margin-bottom:10px;text-transform:uppercase}
+.section-title{font-size:clamp(26px,4vw,40px);font-weight:800;color:var(--navy);line-height:1.2;margin-bottom:14px}
+.section-desc{font-size:clamp(15px,2vw,17px);color:var(--text2);line-height:1.75;margin-bottom:52px;max-width:600px}
+
+/* FEATURES */
+.features{padding:100px 40px;max-width:1200px;margin:0 auto}
+.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.feature-card{background:var(--white);border:1px solid var(--bg3);border-radius:20px;padding:30px;transition:all .3s;position:relative;overflow:hidden}
+.feature-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--teal),var(--amber));opacity:0;transition:opacity .3s}
+.feature-card:hover{border-color:rgba(13,148,136,0.3);transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,0.08)}
+.feature-card:hover::before{opacity:1}
+.feature-icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:18px}
+.fi-teal{background:rgba(13,148,136,0.1)}
+.fi-amber{background:rgba(245,158,11,0.1)}
+.fi-navy{background:rgba(30,58,95,0.08)}
+.fi-green{background:rgba(22,163,74,0.1)}
+.fi-orange{background:rgba(249,115,22,0.1)}
+.fi-purple{background:rgba(124,58,237,0.1)}
+.fi-blue{background:rgba(37,99,235,0.1)}
+.feature-card h3{font-size:17px;font-weight:700;color:var(--navy);margin-bottom:8px}
+.feature-card p{font-size:14px;color:var(--text2);line-height:1.65}
+.feature-tag{display:inline-block;padding:4px 11px;border-radius:20px;font-size:11px;font-weight:600;margin-top:14px}
+.tag-all{background:rgba(22,163,74,0.1);color:var(--green)}
+.tag-comfort{background:rgba(13,148,136,0.1);color:var(--teal)}
+.tag-premier{background:rgba(245,158,11,0.1);color:var(--amber)}
+
+/* PLANS */
+.plans{padding:100px 40px;background:var(--navy);position:relative;overflow:hidden}
+.plans::before{content:'';position:absolute;top:-200px;right:-200px;width:600px;height:600px;background:radial-gradient(circle,rgba(13,148,136,0.12),transparent 70%)}
+.plans-inner{max-width:1200px;margin:0 auto;text-align:center}
+.plans-inner .section-title{color:var(--white)}
+.plans-inner .section-label{color:var(--teal-l)}
+.plans-inner > p{font-size:17px;color:rgba(255,255,255,0.65);max-width:520px;margin:14px auto 0;line-height:1.7}
+.plans-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:52px}
+.plan-card{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:24px;padding:36px 28px;text-align:left;position:relative;transition:all .4s;backdrop-filter:blur(10px)}
+.plan-card:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(0,0,0,0.3)}
+.plan-card.featured{border-color:var(--teal);background:rgba(13,148,136,0.12);box-shadow:0 0 40px rgba(13,148,136,0.2)}
+.plan-card.featured::before{content:'MOST POPULAR';position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--teal),var(--teal-d));padding:5px 18px;border-radius:20px;font-size:11px;font-weight:700;color:var(--white);letter-spacing:1px;white-space:nowrap}
+.plan-companion .plan-name{color:var(--teal-l)}
+.plan-comfort .plan-name{color:var(--amber-l)}
+.plan-premier .plan-name{color:#fb923c}
+.plan-name{font-size:13px;font-weight:700;letter-spacing:2px;margin-bottom:8px}
+.plan-price{font-size:46px;font-weight:900;color:var(--white);line-height:1}
+.plan-price span{font-size:15px;font-weight:400;color:rgba(255,255,255,0.45)}
+.plan-divider{width:100%;height:1px;background:rgba(255,255,255,0.1);margin:20px 0}
+.plan-features{list-style:none;display:flex;flex-direction:column;gap:11px;margin-bottom:28px}
+.plan-features li{font-size:14px;color:rgba(255,255,255,0.8);display:flex;align-items:flex-start;gap:8px;line-height:1.45}
+.plan-features li::before{content:'✓';color:var(--teal-l);font-weight:700;flex-shrink:0;margin-top:1px}
+.plan-features li.disabled{opacity:.3}
+.plan-features li.disabled::before{content:'—';color:rgba(255,255,255,0.3)}
+
+/* HOW IT WORKS */
+.how{padding:100px 40px;max-width:1100px;margin:0 auto;text-align:center}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:52px;position:relative}
+.steps::before{content:'';position:absolute;top:36px;left:12%;right:12%;height:2px;background:linear-gradient(90deg,var(--teal),var(--amber));opacity:0.2}
+.step-num{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--teal-d));display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800;color:var(--white);margin:0 auto 18px;position:relative;z-index:2;box-shadow:0 4px 16px rgba(13,148,136,0.3)}
+.step h4{font-size:16px;font-weight:700;color:var(--navy);margin-bottom:8px}
+.step p{font-size:13px;color:var(--text2);line-height:1.65}
+
+/* COMPARISON */
+.comparison{padding:100px 40px;background:var(--bg2)}
+.comparison-inner{max-width:960px;margin:0 auto;text-align:center}
+.comp-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:44px}
+.comp-table{width:100%;min-width:580px;border-collapse:collapse;text-align:left;background:var(--white);border-radius:20px;overflow:hidden;box-shadow:0 4px 24px rgba(0,0,0,0.06)}
+.comp-table th{padding:16px 20px;font-size:12px;font-weight:700;color:var(--text3);letter-spacing:1px;border-bottom:2px solid var(--bg3);background:var(--bg2)}
+.comp-table th:not(:first-child){text-align:center}
+.comp-table td{padding:14px 20px;font-size:14px;color:var(--text2);border-bottom:1px solid var(--bg3)}
+.comp-table td:not(:first-child){text-align:center}
+.comp-table td.feature-name{font-weight:600;color:var(--navy)}
+.comp-table tr:last-child td{border-bottom:none}
+.highlight-col{background:rgba(13,148,136,0.04)}
+.check{color:var(--green);font-weight:700;font-size:15px}
+.cross{color:var(--text3);font-size:13px}
+
+/* TESTIMONIALS */
+.testimonials{padding:100px 40px;max-width:1200px;margin:0 auto}
+.test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:52px}
+.test-card{background:var(--white);border:1px solid var(--bg3);border-radius:20px;padding:30px;box-shadow:0 2px 16px rgba(0,0,0,0.04)}
+.test-stars{color:var(--amber);font-size:15px;letter-spacing:2px;margin-bottom:14px}
+.test-card blockquote{font-size:15px;color:var(--text);line-height:1.75;font-style:italic;margin-bottom:20px}
+.test-author{display:flex;align-items:center;gap:12px}
+.test-avatar{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:700;color:var(--white);flex-shrink:0}
+.test-name{font-size:14px;font-weight:700;color:var(--navy)}
+.test-role{font-size:12px;color:var(--text3);margin-top:1px}
+
+/* PRIVACY PROMISE */
+.privacy-promise{padding:44px 40px;background:linear-gradient(135deg,rgba(13,148,136,0.05),rgba(245,158,11,0.03));border-top:1px solid rgba(13,148,136,0.12);border-bottom:1px solid rgba(13,148,136,0.12)}
+.privacy-inner{max-width:1100px;margin:0 auto;display:flex;align-items:flex-start;justify-content:space-between;gap:28px;flex-wrap:wrap}
+.privacy-headline{display:flex;align-items:center;gap:14px;flex-shrink:0;min-width:220px}
+.privacy-headline .shield-icon{width:48px;height:48px;border-radius:50%;background:rgba(13,148,136,0.1);border:1px solid rgba(13,148,136,0.25);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.privacy-headline h3{font-size:17px;font-weight:800;color:var(--navy);line-height:1.3}
+.privacy-headline p{font-size:12px;color:var(--teal);font-weight:600;margin-top:3px}
+.privacy-pillars{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;flex:1;min-width:280px}
+.privacy-pillar{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;background:var(--white);border:1px solid rgba(13,148,136,0.12);border-radius:12px;box-shadow:0 1px 6px rgba(0,0,0,0.04)}
+.privacy-pillar .icon{font-size:16px;flex-shrink:0;margin-top:1px}
+.privacy-pillar strong{display:block;font-size:12px;font-weight:700;color:var(--navy);margin-bottom:2px}
+.privacy-pillar span{font-size:11px;color:var(--text3);line-height:1.4}
+
+/* CTA */
+.cta{padding:100px 40px;text-align:center;background:linear-gradient(160deg,#f0fdfa 0%,#fefce8 100%);position:relative;overflow:hidden}
+.cta-inner{max-width:680px;margin:0 auto;position:relative;z-index:2}
+.cta h2{font-size:clamp(28px,4vw,44px);font-weight:900;color:var(--navy);margin-bottom:18px;line-height:1.2}
+.cta h2 .highlight{color:var(--teal)}
+.cta p{font-size:clamp(15px,2vw,18px);color:var(--text2);margin-bottom:36px;line-height:1.75}
+.cta-buttons{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.cta-buttons .btn{padding:18px 40px;font-size:16px}
+
+/* FOOTER */
+footer{padding:56px 40px 28px;background:var(--navy)}
+.footer-inner{max-width:1200px;margin:0 auto}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:44px;margin-bottom:40px}
+.footer-brand p{font-size:13px;color:rgba(255,255,255,0.5);line-height:1.75;margin-top:14px;max-width:280px}
+.footer-col h4{font-size:12px;font-weight:700;letter-spacing:2px;color:rgba(255,255,255,0.4);margin-bottom:14px}
+.footer-col a{display:block;font-size:14px;color:rgba(255,255,255,0.65);margin-bottom:9px;transition:color .2s}
+.footer-col a:hover{color:var(--teal-l)}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding-top:20px;border-top:1px solid rgba(255,255,255,0.08);font-size:12px;color:rgba(255,255,255,0.35)}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.hero-inner{animation:fadeUp .8s ease-out}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;text-align:center}
+  .hero-visual{justify-content:center}
+  .hero p{margin-left:auto;margin-right:auto}
+  .hero-buttons{justify-content:center}
+  .hero-trust{justify-content:center}
+  .features-grid{grid-template-columns:repeat(2,1fr)}
+  .plans-grid{grid-template-columns:1fr;max-width:440px;margin-left:auto;margin-right:auto}
+  .test-grid{grid-template-columns:repeat(2,1fr)}
+  .footer-top{grid-template-columns:1fr 1fr;gap:28px}
+}
+@media(max-width:768px){
+  nav{padding:14px 20px}
+  .nav-links{display:none}
+  .nav-toggle{display:flex}
+  .hero{padding:88px 20px 52px}
+  .features,.how,.comparison,.testimonials,.cta{padding:72px 20px}
+  .plans{padding:72px 20px}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  .steps::before{display:none}
+  .test-grid{grid-template-columns:1fr}
+  .privacy-pillars{grid-template-columns:1fr}
+  .privacy-inner{flex-direction:column}
+  .cta-buttons{flex-direction:column;align-items:center}
+  .cta-buttons .btn{width:100%;max-width:320px}
+  .footer-top{grid-template-columns:1fr 1fr}
+  .footer-bottom{flex-direction:column;text-align:center}
+}
+@media(max-width:480px){
+  .features-grid{grid-template-columns:1fr}
+  .hero-stats{grid-template-columns:repeat(2,1fr)}
+  .footer-top{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .hero-card{max-width:100%}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">
+    <svg viewBox="0 0 34 34" fill="none">
+      <circle cx="17" cy="17" r="17" fill="url(#ng1)" opacity="0.15"/>
+      <path d="M17 5C11 5 7 9 7 9v8c0 6 4.5 11 10 12 5.5-1 10-6 10-12V9S23 5 17 5z" fill="url(#ng1)"/>
+      <path d="M13 17l3 3 5-6" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <defs><linearGradient id="ng1" x1="7" y1="5" x2="27" y2="29"><stop stop-color="#0d9488"/><stop offset="1" stop-color="#0f766e"/></linearGradient></defs>
+    </svg>
+    <span>CareConnect</span> <span style="color:var(--text2);font-weight:500;font-size:18px">Mobile</span>
+  </div>
+  <div class="nav-links">
+    <a href="#features">Features</a>
+    <a href="#plans">Plans</a>
+    <a href="#how">How It Works</a>
+    <a href="#compare">Compare</a>
+    <a href="#" class="btn btn-outline" style="padding:9px 22px;font-size:14px">Log In</a>
+    <a href="#" class="btn btn-primary" style="padding:9px 22px;font-size:14px">Get Started</a>
+  </div>
+  <div class="nav-toggle" id="navToggle" onclick="toggleNav()"><span></span><span></span><span></span></div>
+</nav>
+<div class="nav-mobile" id="navMobile">
+  <a href="#features" onclick="closeNav()">Features</a>
+  <a href="#plans" onclick="closeNav()">Plans</a>
+  <a href="#how" onclick="closeNav()">How It Works</a>
+  <a href="#compare" onclick="closeNav()">Compare</a>
+  <a href="#" class="btn btn-outline">Log In</a>
+  <a href="#" class="btn btn-primary">Get Started</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge"><span class="dot"></span> Designed for Adults 65 & Better</div>
+      <h1>Stay Connected.<br>Stay Safe.<br><span class="highlight">Stay Independent.</span></h1>
+      <p>The only mobile plan that bundles emergency response, scam protection, telehealth, medication reminders, and family connectivity — all built around how you actually live.</p>
+      <div class="hero-buttons">
+        <a href="#plans" class="btn btn-primary">See Our Plans →</a>
+        <a href="#how" class="btn btn-outline">How It Works</a>
+      </div>
+      <div class="hero-trust">
+        <div class="trust-pill"><span class="icon">🛡️</span> HIPAA Compliant</div>
+        <div class="trust-pill"><span class="icon">📞</span> 24/7 Support</div>
+        <div class="trust-pill"><span class="icon">👨‍👩‍👧</span> Family Dashboard</div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div>
+        <div class="hero-card">
+          <div class="hero-card-header">
+            <div class="avatar">👵</div>
+            <div class="info"><strong>Margaret, 74</strong><span>Premier Plan Member</span></div>
+          </div>
+          <div class="card-status">
+            <div class="status-row"><div class="s-icon">🆘</div><div class="s-text"><strong>Emergency SOS</strong><span>Active & monitoring</span></div><div class="s-badge badge-green">ON</div></div>
+            <div class="status-row"><div class="s-icon">💊</div><div class="s-text"><strong>Medication</strong><span>Next: 2:00 PM today</span></div><div class="s-badge badge-amber">DUE</div></div>
+            <div class="status-row"><div class="s-icon">🩺</div><div class="s-text"><strong>Telehealth</strong><span>Dr. Patel at 3:30 PM</span></div><div class="s-badge badge-teal">BOOKED</div></div>
+            <div class="status-row"><div class="s-icon">📍</div><div class="s-text"><strong>Family can see you</strong><span>Location shared with 3</span></div><div class="s-badge badge-green">LIVE</div></div>
+          </div>
+        </div>
+        <div class="hero-stats">
+          <div class="h-stat"><div class="h-stat-num"><span class="accent">1 in 3</span></div><div class="h-stat-label">Seniors targeted by scam calls every week</div></div>
+          <div class="h-stat"><div class="h-stat-num"><span class="accent">$3.4B</span></div><div class="h-stat-label">Lost to elder fraud annually in the US</div></div>
+          <div class="h-stat"><div class="h-stat-num"><span class="accent">68%</span></div><div class="h-stat-label">Of seniors manage 3+ chronic conditions</div></div>
+          <div class="h-stat"><div class="h-stat-num"><span class="accent">24/7</span></div><div class="h-stat-label">Emergency response coverage</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST BAR -->
+<div class="trust-bar">
+  <p>COMPLIANCE & SAFETY CERTIFICATIONS</p>
+  <div class="trust-logos">
+    <span>HIPAA COMPLIANT</span><span>FCC APPROVED</span><span>STIR/SHAKEN</span><span>SOC 2</span><span>ADA ACCESSIBLE</span><span>RapidSOS PARTNER</span>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <div class="section-label">EVERYTHING YOU NEED</div>
+  <div class="section-title">11 Features That Actually<br>Matter to You</div>
+  <div class="section-desc">Built around the real challenges of staying independent, healthy, and connected — not a generic phone plan with features bolted on.</div>
+  <div class="features-grid">
+    <div class="feature-card"><div class="feature-icon fi-teal">🆘</div><h3>Emergency SOS & Location</h3><p>One-button emergency call with real-time GPS location sent to 911 via RapidSOS and simultaneously to all your family contacts. What3Words pinpoints your exact location.</p><span class="feature-tag tag-all">All Plans</span></div>
+    <div class="feature-card"><div class="feature-icon fi-amber">🛡️</div><h3>Scam & Fraud Call Protection</h3><p>AI-powered call screening blocks robocalls, scam callers, and fraud attempts before your phone even rings. Powered by Hiya and First Orion — the same technology used by major carriers.</p><span class="feature-tag tag-all">All Plans</span></div>
+    <div class="feature-card"><div class="feature-icon fi-green">💊</div><h3>Medication Reminders</h3><p>Never miss a dose. Smart reminders with caregiver alerts if a medication is skipped. Drug pricing via GoodRx automatically finds the lowest pharmacy price near you.</p><span class="feature-tag tag-all">All Plans</span></div>
+    <div class="feature-card"><div class="feature-icon fi-navy">👨‍👩‍👧</div><h3>Family Connectivity Hub</h3><p>Your family sees your location, activity, and wellbeing at a glance. Caregiver alerts sent automatically if anything seems unusual. Two-way — you control what they see.</p><span class="feature-tag tag-comfort">Comfort + Premier</span></div>
+    <div class="feature-card"><div class="feature-icon fi-teal">🩺</div><h3>Telehealth On-Demand</h3><p>See a doctor by phone or video in minutes — no driving, no waiting rooms. Covers general medicine, mental health, and specialist referrals. Powered by white-label telehealth infrastructure via Wheel.</p><span class="feature-tag tag-comfort">Comfort + Premier</span></div>
+    <div class="feature-card"><div class="feature-icon fi-purple">🧠</div><h3>Brain Fitness</h3><p>Brain training exercises that improve memory, attention, and processing speed. 10 minutes a day, measurable progress. Powered by Lumosity for Business — a confirmed B2B programme.</p><span class="feature-tag tag-comfort">Comfort + Premier</span></div>
+    <div class="feature-card"><div class="feature-icon fi-blue">💓</div><h3>Health Device Sync</h3><p>Connect your blood pressure monitor, scale, or sleep tracker to your CareConnect dashboard. Family caregivers can see health trends over time with your permission.</p><span class="feature-tag tag-comfort">Comfort + Premier</span></div>
+    <div class="feature-card"><div class="feature-icon fi-amber">💰</div><h3>Financial Safety Monitoring</h3><p>Monitors your linked accounts for unusual activity, elder financial fraud patterns, and unexpected charges. Alerts you and a trusted family member immediately.</p><span class="feature-tag tag-comfort">Comfort + Premier</span></div>
+    <div class="feature-card"><div class="feature-icon fi-green">📟</div><h3>SOS Pendant & Wearable Integration</h3><p>Pair your Medical Guardian pendant, Withings ScanWatch, or Garmin inReach with CareConnect. One button — or automatic fall detection — triggers RapidSOS emergency dispatch and instant Twilio alerts to your family, even when your phone is out of reach.</p><span class="feature-tag tag-all">All Plans</span></div>
+    <div class="feature-card"><div class="feature-icon fi-teal">🌍</div><h3>Global Travel eSIM</h3><p>Travel to 200+ countries with no roaming surprises. eSIM activates automatically when you land. Your family always knows you're reachable.</p><span class="feature-tag tag-premier">Premier</span></div>
+    <div class="feature-card"><div class="feature-icon fi-orange">🏠</div><h3>Smart Home Integration</h3><p>Control lights, locks, and thermostats from your phone. Motion sensors can quietly monitor daily activity patterns and alert family if something seems off — passively, privately.</p><span class="feature-tag tag-premier">Premier</span></div>
+  </div>
+</section>
+
+<!-- PLANS -->
+<section class="plans" id="plans">
+  <div class="plans-inner">
+    <div class="section-label">CHOOSE YOUR PLAN</div>
+    <div class="section-title">Simple Plans, Clear Pricing</div>
+    <p>All plans include unlimited talk, text & data. No contracts. No confusing fees. Cancel anytime.</p>
+    <div class="plans-grid">
+      <div class="plan-card plan-companion">
+        <div class="plan-name">COMPANION</div>
+        <div class="plan-price">$65<span>/mo</span></div>
+        <div class="plan-divider"></div>
+        <ul class="plan-features">
+          <li>Unlimited Talk, Text & Data</li>
+          <li>Emergency SOS (RapidSOS + What3Words)</li>
+          <li>Scam & Fraud Call Blocking</li>
+          <li>Medication Reminders + GoodRx</li>
+          <li>Large-Text Accessibility Mode</li>
+          <li>24/7 US-Based Support</li>
+          <li class="disabled">Telehealth Access</li>
+          <li class="disabled">Family Connectivity Hub</li>
+          <li class="disabled">Brain Fitness</li>
+        </ul>
+        <a href="#" class="btn btn-white" style="width:100%">Get Companion</a>
+      </div>
+      <div class="plan-card plan-comfort featured">
+        <div class="plan-name">COMFORT</div>
+        <div class="plan-price">$110<span>/mo</span></div>
+        <div class="plan-divider"></div>
+        <ul class="plan-features">
+          <li>Everything in Companion</li>
+          <li>Telehealth On-Demand (Teladoc)</li>
+          <li>Family Connectivity Hub</li>
+          <li>Brain Fitness (BrainHQ)</li>
+          <li>Health Device Sync (Withings)</li>
+          <li>Financial Safety Monitoring</li>
+          <li>Radio, Music & Podcasts (TuneIn)</li>
+          <li class="disabled">Companion Service (Papa)</li>
+          <li class="disabled">Global Travel eSIM</li>
+        </ul>
+        <a href="#" class="btn btn-primary" style="width:100%">Get Comfort</a>
+      </div>
+      <div class="plan-card plan-premier">
+        <div class="plan-name">PREMIER</div>
+        <div class="plan-price">$160<span>/mo</span></div>
+        <div class="plan-divider"></div>
+        <ul class="plan-features">
+          <li>Everything in Comfort</li>
+          <li>Daily Video Check-In (Twilio)</li>
+          <li>Global Travel eSIM (200+ countries)</li>
+          <li>Travel Insurance (Allianz)</li>
+          <li>Smart Home Integration</li>
+          <li>Mental Wellness (Calm)</li>
+          <li>Language Learning (Babbel)</li>
+          <li>Medical Transport (Uber Health)</li>
+          <li>Priority Concierge Support</li>
+        </ul>
+        <a href="#" class="btn btn-amber" style="width:100%">Get Premier</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <div class="section-label">GETTING STARTED</div>
+  <div class="section-title">Up and Running in 4 Easy Steps</div>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><h4>Pick Your Plan</h4><p>Choose the level of care that fits your lifestyle. You can always upgrade later.</p></div>
+    <div class="step"><div class="step-num">2</div><h4>Keep Your Number</h4><p>Bring your existing phone number — we handle the transfer from your current carrier.</p></div>
+    <div class="step"><div class="step-num">3</div><h4>We Set It Up</h4><p>Our team activates your features and helps your family connect. No tech skills needed.</p></div>
+    <div class="step"><div class="step-num">4</div><h4>You're Protected</h4><p>All your features are live. Your family is connected. You're ready for anything.</p></div>
+  </div>
+</section>
+
+<!-- COMPARISON -->
+<section class="comparison" id="compare">
+  <div class="comparison-inner">
+    <div class="section-label">WHY CARECONNECT</div>
+    <div class="section-title">We Built This for You,<br>Not Everyone</div>
+    <div class="comp-scroll">
+      <table class="comp-table">
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th>Regular Carriers</th>
+            <th class="highlight-col" style="color:var(--teal)">CareConnect Comfort</th>
+            <th>Buying Separately</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="feature-name">Emergency SOS to 911</td><td><span class="cross">Basic 911 only</span></td><td class="highlight-col"><span class="check">✓ RapidSOS + family alert</span></td><td><span class="cross">$25–40/mo (Life Alert)</span></td></tr>
+          <tr><td class="feature-name">Scam Call Blocking</td><td><span class="cross">Basic filtering only</span></td><td class="highlight-col"><span class="check">✓ AI-powered, real-time</span></td><td><span class="cross">$5–10/mo</span></td></tr>
+          <tr><td class="feature-name">Medication Reminders</td><td><span class="cross">✕</span></td><td class="highlight-col"><span class="check">✓ + caregiver alerts</span></td><td><span class="cross">$3–8/mo</span></td></tr>
+          <tr><td class="feature-name">Telehealth</td><td><span class="cross">✕</span></td><td class="highlight-col"><span class="check">✓ Unlimited visits</span></td><td><span class="cross">$30–75/visit</span></td></tr>
+          <tr><td class="feature-name">Family Dashboard</td><td><span class="cross">✕</span></td><td class="highlight-col"><span class="check">✓ Real-time, two-way</span></td><td><span class="cross">$15–20/mo (Life360)</span></td></tr>
+          <tr><td class="feature-name">Brain Fitness</td><td><span class="cross">✕</span></td><td class="highlight-col"><span class="check">✓ BrainHQ included</span></td><td><span class="cross">$14/mo</span></td></tr>
+          <tr><td class="feature-name">Financial Safety</td><td><span class="cross">✕</span></td><td class="highlight-col"><span class="check">✓ 24/7 monitoring</span></td><td><span class="cross">$9–20/mo</span></td></tr>
+          <tr><td class="feature-name">Drug Price Savings</td><td><span class="cross">✕</span></td><td class="highlight-col"><span class="check">✓ GoodRx built in</span></td><td><span class="cross">Free but separate app</span></td></tr>
+          <tr><td class="feature-name">Estimated Total Cost</td><td class="feature-name">$50–80/mo</td><td class="highlight-col feature-name" style="color:var(--green)">$110/mo</td><td class="feature-name">$200–350/mo+</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div style="text-align:center">
+    <div class="section-label">REAL MEMBERS</div>
+    <div class="section-title">Families Who Switched</div>
+  </div>
+  <div class="test-grid">
+    <div class="test-card">
+      <div class="test-stars">★★★★★</div>
+      <blockquote>"When Mom fell in the garden, her phone called 911 automatically and texted us a map of exactly where she was. The paramedics had her health profile before they even arrived. I can't imagine life without CareConnect now."</blockquote>
+      <div class="test-author">
+        <div class="test-avatar" style="background:linear-gradient(135deg,var(--teal),var(--teal-d))">JM</div>
+        <div><div class="test-name">James M.</div><div class="test-role">Son of Eleanor, 81</div></div>
+      </div>
+    </div>
+    <div class="test-card">
+      <div class="test-stars">★★★★★</div>
+      <blockquote>"I used to get 10 scam calls a day. Now I get none. My daughter signed me up for the Comfort plan and the telehealth feature alone has saved me three trips to the doctor's office."</blockquote>
+      <div class="test-author">
+        <div class="test-avatar" style="background:linear-gradient(135deg,var(--amber),#d97706)">BT</div>
+        <div><div class="test-name">Barbara T.</div><div class="test-role">Member, age 73</div></div>
+      </div>
+    </div>
+    <div class="test-card">
+      <div class="test-stars">★★★★★</div>
+      <blockquote>"Dad lives alone and we were worried about isolation. The companion service through Papa has been remarkable — his Papa Pal helps with groceries, teaches him new things, and just keeps him company."</blockquote>
+      <div class="test-author">
+        <div class="test-avatar" style="background:linear-gradient(135deg,var(--green),#15803d)">SP</div>
+        <div><div class="test-name">Susan P.</div><div class="test-role">Daughter of Robert, 78</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <div class="cta-inner">
+    <h2>The Phone Plan Your <span class="highlight">Family Will Thank You For</span></h2>
+    <p>Independence doesn't mean going it alone. CareConnect gives you the safety net, health tools, and family connection to live life fully — on your own terms.</p>
+    <div class="cta-buttons">
+      <a href="#plans" class="btn btn-primary">Choose Your Plan →</a>
+      <a href="#" class="btn btn-outline">Talk to Our Team</a>
+    </div>
+  </div>
+</section>
+
+<!-- PRIVACY PROMISE -->
+<div class="privacy-promise">
+  <div class="privacy-inner">
+    <div class="privacy-headline">
+      <div class="shield-icon">🔒</div>
+      <div><h3>Your Privacy Is Sacred to Us</h3><p>No data sold. No surprises. Ever.</p></div>
+    </div>
+    <div class="privacy-pillars">
+      <div class="privacy-pillar"><div class="icon">💳</div><div><strong>No Card Data Stored</strong><span>Payments go directly to our processor. We never see or store your card details.</span></div></div>
+      <div class="privacy-pillar"><div class="icon">👤</div><div><strong>Minimal Data Collection</strong><span>We only collect what's needed to provide your service. Nothing more.</span></div></div>
+      <div class="privacy-pillar"><div class="icon">🚫</div><div><strong>Zero Data Selling</strong><span>Your health and location data is never sold or shared with advertisers.</span></div></div>
+      <div class="privacy-pillar"><div class="icon">🏦</div><div><strong>PCI-DSS Level 1</strong><span>Bank-grade payment security on every transaction.</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="logo" style="color:white">
+          <svg viewBox="0 0 34 34" fill="none" width="28" height="28"><circle cx="17" cy="17" r="17" fill="url(#ng2)" opacity="0.2"/><path d="M17 5C11 5 7 9 7 9v8c0 6 4.5 11 10 12 5.5-1 10-6 10-12V9S23 5 17 5z" fill="url(#ng2)"/><path d="M13 17l3 3 5-6" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><defs><linearGradient id="ng2" x1="7" y1="5" x2="27" y2="29"><stop stop-color="#0d9488"/><stop offset="1" stop-color="#14b8a6"/></linearGradient></defs></svg>
+          <span style="color:var(--teal-l)">CareConnect</span> <span style="color:rgba(255,255,255,0.6);font-weight:500;font-size:18px">Mobile</span>
+        </div>
+        <p>The mobile carrier built for life after 65. Designed with care, for the people who matter most.</p>
+      </div>
+      <div class="footer-col">
+        <h4>PLANS</h4>
+        <a href="#">Companion Plan</a>
+        <a href="#">Comfort Plan</a>
+        <a href="#">Premier Plan</a>
+        <a href="#">Family Plans</a>
+        <a href="#">Coverage Map</a>
+      </div>
+      <div class="footer-col">
+        <h4>FEATURES</h4>
+        <a href="#">Emergency SOS</a>
+        <a href="#">Telehealth</a>
+        <a href="#">Family Hub</a>
+        <a href="#">Companion Service</a>
+        <a href="#">Smart Home</a>
+      </div>
+      <div class="footer-col">
+        <h4>COMPANY</h4>
+        <a href="#">About Us</a>
+        <a href="#">Careers</a>
+        <a href="#">Press</a>
+        <a href="#">Contact Us</a>
+        <a href="#">Privacy Policy</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 CareConnect Mobile. All rights reserved.</span>
+      <span>HIPAA Compliant · FCC Approved · RapidSOS Partner</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+function toggleNav(){
+  document.getElementById('navToggle').classList.toggle('open');
+  document.getElementById('navMobile').classList.toggle('open');
+}
+function closeNav(){
+  document.getElementById('navToggle').classList.remove('open');
+  document.getElementById('navMobile').classList.remove('open');
+}
+document.addEventListener('click',e=>{
+  const nav=document.querySelector('nav');
+  const mob=document.getElementById('navMobile');
+  if(!nav.contains(e.target)&&!mob.contains(e.target)) closeNav();
+});
+</script>
+</body>
+</html>

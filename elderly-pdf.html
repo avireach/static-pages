@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CareConnect Mobile</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#1a2535;font-family:system-ui,-apple-system,sans-serif;color:#fff}
+  .print-btn{display:block;margin:24px auto;padding:12px 32px;background:linear-gradient(135deg,#0d9488,#0f766e);color:#fff;border:none;border-radius:30px;font-size:15px;font-weight:700;cursor:pointer}
+  .print-btn:hover{opacity:.9}
+  .slide{width:900px;min-height:540px;background:#0d1f2d;margin:0 auto 4px;position:relative;overflow:hidden;page-break-after:always;break-after:page}
+  .slide:last-child{page-break-after:auto;break-after:auto}
+
+  .cover{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:60px 40px;min-height:540px;background:linear-gradient(160deg,#0d1f2d,#0a2a2a)}
+  .cover .eyebrow{font-size:12px;letter-spacing:4px;color:#14b8a6;font-weight:600;margin-bottom:20px}
+  .cover h1{font-size:44px;font-weight:800;line-height:1.2;margin-bottom:16px}
+  .cover .sub{font-size:18px;color:#94a3b8;max-width:520px;margin-bottom:30px}
+  .cover .tag{padding:10px 28px;background:linear-gradient(135deg,#0d9488,#0f766e);border-radius:30px;font-size:15px;font-weight:600}
+
+  .problem{padding:40px;min-height:540px;display:flex;flex-direction:column}
+  .problem h2{font-size:30px;font-weight:800;color:#ef4444;margin-bottom:26px}
+  .prob-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;flex:1}
+  .prob-card{background:rgba(239,68,68,.08);border:1px solid rgba(239,68,68,.2);border-radius:16px;padding:22px}
+  .prob-card .icon{font-size:26px;margin-bottom:8px}
+  .prob-card .head{font-size:14px;font-weight:700;margin-bottom:5px}
+  .prob-card .desc{font-size:12px;color:#94a3b8;line-height:1.55}
+
+  .solution{padding:40px;min-height:540px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .solution h2{font-size:30px;font-weight:800;color:#14b8a6;margin-bottom:12px}
+  .solution .desc{font-size:14px;color:#94a3b8;text-align:center;max-width:560px;margin-bottom:32px;line-height:1.6}
+  .sol-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;width:100%}
+  .sol-card{background:rgba(13,148,136,.08);border:1px solid rgba(13,148,136,.2);border-radius:16px;padding:20px;text-align:center}
+  .sol-card .icon{font-size:28px;margin-bottom:10px}
+  .sol-card .label{font-size:14px;font-weight:700;margin-bottom:4px}
+  .sol-card .desc{font-size:11.5px;color:#94a3b8;line-height:1.4}
+
+  .plans{padding:32px;min-height:540px;display:flex;flex-direction:column}
+  .plans h2{font-size:26px;font-weight:800;text-align:center;margin-bottom:20px}
+  .plans-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;flex:1}
+  .plan-card{background:rgba(255,255,255,.04);border-radius:16px;padding:18px;display:flex;flex-direction:column;position:relative}
+  .plan-badge{position:absolute;top:-11px;left:50%;transform:translateX(-50%);padding:3px 14px;border-radius:12px;font-size:11px;font-weight:700;white-space:nowrap}
+  .plan-name{font-size:12px;font-weight:600;letter-spacing:2px;margin-bottom:4px}
+  .plan-price{font-size:34px;font-weight:800;margin-bottom:4px}
+  .plan-price span{font-size:13px;color:#64748b;font-weight:400}
+  .plan-divider{height:1px;margin:10px 0}
+  .plan-feat{font-size:12px;color:#cbd5e1;padding:4px 0;display:flex;align-items:flex-start;gap:7px}
+
+  .feature{padding:34px;min-height:540px;display:flex;flex-direction:column}
+  .feat-header{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+  .feat-header .icon{font-size:32px}
+  .feat-header h2{font-size:24px;font-weight:800}
+  .feat-tagline{font-size:13px;color:#0d9488;font-style:italic;margin-bottom:16px}
+  .feat-details{display:flex;flex-direction:column;gap:8px;flex:1}
+  .feat-row{border-radius:12px;padding:11px 13px}
+  .feat-row.normal{background:rgba(255,255,255,.03);border-left:3px solid #0d9488}
+  .feat-row.partner{background:rgba(13,148,136,.07);border-left:3px solid #f59e0b}
+  .feat-row .lbl{font-size:10px;font-weight:700;letter-spacing:1px;margin-bottom:3px}
+  .feat-row.normal .lbl{color:#14b8a6}
+  .feat-row.partner .lbl{color:#f59e0b}
+  .feat-row .val{font-size:12px;color:#cbd5e1;line-height:1.5}
+
+  .summary{padding:28px;min-height:540px;display:flex;flex-direction:column}
+  .summary h2{font-size:24px;font-weight:800;text-align:center;margin-bottom:14px}
+  table{width:100%;border-collapse:collapse}
+  thead tr{border-bottom:2px solid #0d9488}
+  th{padding:7px 8px;text-align:left;font-size:10.5px;color:#0d9488;font-weight:700;letter-spacing:1px}
+  tbody tr{border-bottom:1px solid rgba(255,255,255,.06)}
+  td{padding:6px 8px}
+  .td-num{font-size:11px;color:#64748b;font-weight:700}
+  .td-name{font-size:12px;color:#fff;font-weight:600}
+  .td-plans{font-size:11px;color:#94a3b8}
+  .td-type span{font-size:10px;padding:2px 8px;border-radius:8px;background:rgba(13,148,136,.15);color:#5eead4}
+  .td-partners{font-size:11px;color:#f59e0b}
+
+  .closing{padding:40px;min-height:540px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+  .closing h2{font-size:30px;font-weight:800;margin-bottom:28px}
+  .close-list{display:flex;flex-direction:column;gap:13px;max-width:620px;width:100%}
+  .close-item{display:flex;align-items:flex-start;gap:14px;background:rgba(255,255,255,.03);border-radius:14px;padding:16px}
+  .close-item .icon{font-size:24px;flex-shrink:0}
+  .close-item .head{font-size:14px;font-weight:700;margin-bottom:3px}
+  .close-item .desc{font-size:12.5px;color:#94a3b8;line-height:1.5}
+
+  .slide-num{position:absolute;bottom:10px;right:16px;font-size:10px;color:#334155}
+
+  @media print{
+    body{background:#0d1f2d}
+    .print-btn,.no-print{display:none!important}
+    .slide{margin:0;page-break-after:always;break-after:page}
+    @page{size:960px 580px;margin:0}
+  }
+</style>
+</head>
+<body>
+
+<div class="no-print" style="padding:16px 0;text-align:center">
+  <button class="print-btn" onclick="window.print()">⬇ Save as PDF (Print → Save as PDF)</button>
+  <p style="color:#64748b;font-size:12px;margin-top:8px">In the print dialog, choose <strong style="color:#94a3b8">Save as PDF</strong>.</p>
+</div>
+
+<!-- SLIDE 1: COVER -->
+<div class="slide">
+  <div class="cover">
+    <div class="eyebrow">CONFIDENTIAL</div>
+    <h1>CareConnect Mobile</h1>
+    <div class="sub">A Purpose-Driven MVNO for Adults 65 & Better</div>
+    <div class="tag">Safety · Health · Family · Independence — Bundled.</div>
+  </div>
+  <div class="slide-num">1 / 19</div>
+</div>
+
+<!-- SLIDE 2: PROBLEM -->
+<div class="slide">
+  <div class="problem">
+    <h2>The Problem</h2>
+    <div class="prob-grid">
+      <div class="prob-card"><div class="icon">📞</div><div class="head">Scam Epidemic</div><div class="desc">1 in 3 seniors are targeted by scam calls weekly. Elder fraud costs Americans $3.4B annually — and the average victim loses $35,000.</div></div>
+      <div class="prob-card"><div class="icon">🆘</div><div class="head">Emergency Response Gaps</div><div class="desc">Standard phones don't share health profiles, GPS, or medical history with 911. Critical minutes are lost while dispatchers ask basic questions.</div></div>
+      <div class="prob-card"><div class="icon">💊</div><div class="head">Medication Non-Adherence</div><div class="desc">50% of seniors don't take medications as prescribed — costing $300B in avoidable hospitalizations and 125,000 preventable deaths per year.</div></div>
+      <div class="prob-card"><div class="icon">😔</div><div class="head">Isolation & Disconnect</div><div class="desc">43% of adults over 60 report regular loneliness. Isolation is as harmful to health as smoking 15 cigarettes a day — yet no carrier addresses it.</div></div>
+    </div>
+  </div>
+  <div class="slide-num">2 / 19</div>
+</div>
+
+<!-- SLIDE 3: SOLUTION -->
+<div class="slide">
+  <div class="solution">
+    <h2>Our Solution</h2>
+    <div class="desc">Bundle life-critical services directly into a mobile plan — so protection, health, and connection are the default, not expensive add-ons scattered across 8 apps.</div>
+    <div class="sol-grid">
+      <div class="sol-card"><div class="icon">🆘</div><div class="label">Safe</div><div class="desc">Emergency SOS, scam blocking & financial fraud protection</div></div>
+      <div class="sol-card"><div class="icon">💓</div><div class="label">Healthy</div><div class="desc">Telehealth, medication reminders & health monitoring</div></div>
+      <div class="sol-card"><div class="icon">👨‍👩‍👧</div><div class="label">Connected</div><div class="desc">Family hub, companion service & communication tools</div></div>
+      <div class="sol-card"><div class="icon">🌍</div><div class="label">Independent</div><div class="desc">Travel eSIM, smart home, navigation & lifelong learning</div></div>
+    </div>
+  </div>
+  <div class="slide-num">3 / 19</div>
+</div>
+
+<!-- SLIDE 4: PLANS -->
+<div class="slide">
+  <div class="plans">
+    <h2>Plan Tiers</h2>
+    <div class="plans-grid">
+      <div class="plan-card" style="border:1px solid #14b8a644">
+        <div class="plan-name" style="color:#14b8a6">COMPANION</div>
+        <div class="plan-price" style="color:#fff">$65<span>/mo</span></div>
+        <div class="plan-divider" style="background:#14b8a633"></div>
+        <div class="plan-feat"><span style="color:#14b8a6">✓</span>Unlimited Talk, Text & Data</div>
+        <div class="plan-feat"><span style="color:#14b8a6">✓</span>Emergency SOS (RapidSOS)</div>
+        <div class="plan-feat"><span style="color:#14b8a6">✓</span>Scam & Fraud Call Blocking</div>
+        <div class="plan-feat"><span style="color:#14b8a6">✓</span>Medication Reminders + GoodRx</div>
+        <div class="plan-feat"><span style="color:#14b8a6">✓</span>Large-Text Accessibility Mode</div>
+        <div class="plan-feat"><span style="color:#14b8a6">✓</span>24/7 US-Based Support</div>
+      </div>
+      <div class="plan-card" style="border:1px solid #f59e0b88;position:relative">
+        <div class="plan-badge" style="background:#f59e0b">Most Popular</div>
+        <div class="plan-name" style="color:#fbbf24">COMFORT</div>
+        <div class="plan-price" style="color:#fff">$110<span>/mo</span></div>
+        <div class="plan-divider" style="background:#f59e0b33"></div>
+        <div class="plan-feat"><span style="color:#fbbf24">✓</span>Everything in Companion +</div>
+        <div class="plan-feat"><span style="color:#fbbf24">✓</span>Telehealth On-Demand (Teladoc)</div>
+        <div class="plan-feat"><span style="color:#fbbf24">✓</span>Family Connectivity Hub</div>
+        <div class="plan-feat"><span style="color:#fbbf24">✓</span>Brain Fitness (BrainHQ)</div>
+        <div class="plan-feat"><span style="color:#fbbf24">✓</span>Health Device Sync (Withings)</div>
+        <div class="plan-feat"><span style="color:#fbbf24">✓</span>Financial Safety Monitoring</div>
+        <div class="plan-feat"><span style="color:#fbbf24">✓</span>Radio, Music & Podcasts (TuneIn)</div>
+      </div>
+      <div class="plan-card" style="border:1px solid #fb923c44">
+        <div class="plan-name" style="color:#fb923c">PREMIER</div>
+        <div class="plan-price" style="color:#fff">$160<span>/mo</span></div>
+        <div class="plan-divider" style="background:#fb923c33"></div>
+        <div class="plan-feat"><span style="color:#fb923c">✓</span>Everything in Comfort +</div>
+        <div class="plan-feat"><span style="color:#fb923c">✓</span>Daily Video Check-In (Twilio Video)</div>
+        <div class="plan-feat"><span style="color:#fb923c">✓</span>Global Travel eSIM (Airalo)</div>
+        <div class="plan-feat"><span style="color:#fb923c">✓</span>Travel Insurance (Allianz)</div>
+        <div class="plan-feat"><span style="color:#fb923c">✓</span>Smart Home Integration</div>
+        <div class="plan-feat"><span style="color:#fb923c">✓</span>Medical Transport (Uber Health)</div>
+        <div class="plan-feat"><span style="color:#fb923c">✓</span>Language Learning (Babbel)</div>
+        <div class="plan-feat"><span style="color:#fb923c">✓</span>Priority Concierge Support</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-num">4 / 19</div>
+</div>
+
+<script>
+const TOTAL=19;
+const features=[
+  {icon:"🆘",title:"1. Emergency SOS & Location",tagline:"Real-time help when every second counts",details:[
+    {l:"What",v:"One-button emergency response that simultaneously calls 911 via RapidSOS (with full health profile and location data) and sends GPS alerts to up to 5 family members."},
+    {l:"What3Words",v:"GPS coordinates converted to a 3-word address (e.g. ///park.bench.lamp) — far easier for elderly to communicate to emergency services than a street address."},
+    {l:"Twilio Layer",v:"Automated SMS and voice calls to caregiver contacts with real-time location link. Repeats every 2 minutes until family member acknowledges."},
+    {l:"Health Profile",v:"RapidSOS transmits stored medical conditions, medications, blood type, and allergies to 911 dispatchers before paramedics arrive — saving critical triage time."},
+    {l:"Potential Partners",v:"RapidSOS (developer.rapidsos.com ✅), What3Words (developer.what3words.com ✅), Twilio (twilio.com/docs ✅).",partner:true},
+    {l:"Differentiator",v:"No carrier delivers health data to 911 automatically. This single feature justifies the entire plan for families with elderly relatives living alone."},
+  ]},
+  {icon:"🛡️",title:"2. Scam & Fraud Call Protection",tagline:"AI blocking before the phone even rings",details:[
+    {l:"What",v:"Real-time AI analysis of every incoming call. Known scam numbers, robocallers, and fraud patterns are blocked silently before the phone rings. Unknown callers are scored and flagged."},
+    {l:"Financial Fraud Monitoring",v:"Carefull or EverSafe monitors linked financial accounts for elder fraud patterns — unusual transfers, new payees, subscriptions, and social engineering red flags."},
+    {l:"Coverage",v:"All Plans get call blocking. Comfort and Premier add financial account monitoring with family caregiver alerts."},
+    {l:"Potential Partners",v:"Hiya (hiya.com/developers ✅), First Orion INFORM (firstorion.com ✅), Nomorobo (nomorobo.com/api 🟡), Carefull (getcarefull.com 🟡), EverSafe (eversafe.com 🟡).",partner:true},
+    {l:"Differentiator",v:"Elder financial fraud and phone scams are the #1 crime against seniors. Bundling both call-level and account-level protection into a mobile plan is entirely unique."},
+  ]},
+  {icon:"💊",title:"3. Medication Reminders & Drug Savings",tagline:"Never miss a dose. Never overpay at the pharmacy.",details:[
+    {l:"What",v:"Smart medication reminder app with customisable schedules, caregiver alerts when doses are missed, and adherence reporting. Powered by Medisafe."},
+    {l:"GoodRx Integration",v:"Automatically checks GoodRx for the lowest price on every prescription at nearby pharmacies. Displays the best coupon at the point of reminder."},
+    {l:"Caregiver Visibility",v:"Family members (with permission) see medication adherence in real time. Missed doses trigger a gentle alert to a named caregiver."},
+    {l:"Potential Partners",v:"Medisafe (medisafe.com/enterprise 🟡), GoodRx (developer.goodrx.com ✅).",partner:true},
+    {l:"Impact",v:"50% of seniors don't take medications as prescribed. Medication non-adherence causes 125,000 preventable deaths and $300B in avoidable hospitalizations annually in the US."},
+    {l:"Differentiator",v:"Combining the reminder with real-time pricing at point of refill is a practical daily value that seniors and caregivers will use every single day."},
+  ]},
+  {icon:"👨‍👩‍👧",title:"4. Family Connectivity Hub",tagline:"Peace of mind for the whole family",details:[
+    {l:"What",v:"A shared family dashboard where elderly members control what caregivers can see — location, activity patterns, health check-ins, medication adherence, and daily wellness."},
+    {l:"Two-Way Control",v:"The senior controls all sharing permissions. Nothing is visible to family without explicit consent. Privacy-first design prevents the 'surveillance' feeling."},
+    {l:"Automated Check-ins",v:"Daily 'I'm OK' prompts the senior can respond to with one tap. No response triggers a gentle caregiver alert via Twilio SMS."},
+    {l:"Location Sharing",v:"Real-time and historical location via Google Maps Platform API. Family can see the last known location at any time."},
+    {l:"Potential Partners",v:"Google Maps Platform (mapsplatform.google.com ✅), Twilio (twilio.com ✅), Life360 (partnership required 🟡).",partner:true},
+    {l:"Differentiator",v:"Most carriers offer no family visibility tools at all. This replaces fragmented apps (Life360, WhatsApp location share, manual calls) with one integrated dashboard."},
+  ]},
+  {icon:"🩺",title:"5. Telehealth On-Demand",tagline:"A doctor in your pocket, day or night",details:[
+    {l:"What",v:"On-demand doctor visits by phone or video — no appointment needed, no driving, no waiting rooms. Covers general medicine, mental health, and specialist referrals."},
+    {l:"Why It Matters for Seniors",v:"68% of seniors manage 3+ chronic conditions. Transportation to appointments is a major barrier. Telehealth removes the friction of care access entirely."},
+    {l:"API Situation",v:"Major consumer platforms (Teladoc, MDLive, Doctor on Demand) do not expose programmatic provisioning APIs. Primary route is white-label telehealth infrastructure or a bulk access code model negotiated directly."},
+    {l:"Caregiver Join",v:"Family members can join telehealth visits (with member permission) to hear diagnosis and treatment instructions directly."},
+    {l:"Potential Partners",v:"Wheel (wheel.com 🟡 — B2B telehealth infrastructure, likely API), Zoom for Healthcare API (🟢 confirmed — HIPAA video layer). Near-term: bulk access code model with any telehealth provider while API partnership matures.",partner:true},
+    {l:"Near-Term Model",v:"Negotiate a per-member-per-month bulk rate with a telehealth provider. Deliver access credentials in-app at plan activation. Operationally manual but achievable at launch scale."},
+    {l:"Differentiator",v:"No consumer MVNO currently bundles telehealth access. For elderly users managing chronic conditions, this feature alone justifies the plan upgrade for families."},
+  ]},
+  {icon:"🧠",title:"6. Brain Fitness",tagline:"Keep the mind sharp — every day",details:[
+    {l:"What",v:"Brain training exercises covering memory, attention, processing speed, and problem solving. 10-minute daily sessions designed for ease of use. Progress tracked over time."},
+    {l:"Partner Status",v:"BrainHQ (Posit Science) has no available partnership or reseller programme for commercial MVNO distribution — removed. Lumosity for Business is the confirmed available option."},
+    {l:"Lumosity for Business",v:"Confirmed B2B programme at lumosity.com/business. Per-seat business licence. Contact their team directly for wholesale pricing. Covers memory, attention, processing speed, and mental flexibility."},
+    {l:"Daily Engagement",v:"Adaptive daily sessions that adjust difficulty as the member improves. Progress reports available for family caregivers to review."},
+    {l:"Potential Partners",v:"Lumosity (lumosity.com/business 🟡 — confirmed B2B programme). Elevate (elevateapp.com 🟡 — simpler UX alternative, B2B programme available).",partner:true},
+    {l:"Differentiator",v:"Brain health is a top concern for adults 65+. A built-in daily brain training programme creates a genuine daily engagement habit — reducing churn and improving health outcomes."},
+  ]},
+  {icon:"💓",title:"7. Health Device Sync",tagline:"Your health data, in one place, always current",details:[
+    {l:"What",v:"Connects Withings devices — blood pressure monitors, smart scales, sleep analysers, pulse oximeters — to the CareConnect health dashboard. Readings sync automatically."},
+    {l:"Caregiver View",v:"Family caregivers (with permission) see health trends over time. Unusual readings trigger proactive alerts before a condition escalates."},
+    {l:"Telehealth Integration",v:"Health readings shared directly with telehealth providers at appointment time — no manual reading out of numbers. Doctor has full context immediately."},
+    {l:"API",v:"Withings Developer API is publicly available and well-documented at developer.withings.com — no partner approval needed to start integrating."},
+    {l:"Potential Partners",v:"Withings (developer.withings.com ✅), CarePredict (carepredict.com 🟡 — activity pattern AI for senior living).",partner:true},
+    {l:"Differentiator",v:"Passive, continuous health monitoring without any behaviour change from the senior. The phone plan becomes a genuine health platform."},
+  ]},
+  {icon:"💰",title:"8. Financial Safety Monitoring",tagline:"Stop elder financial fraud before it happens",details:[
+    {l:"What",v:"Monitors linked financial accounts for unusual activity patterns associated with elder financial fraud — unexpected transfers, new payees, subscription creep, and social engineering losses."},
+    {l:"Alert Model",v:"Real-time alerts to the senior and (optionally) a trusted family member when suspicious activity is detected. Actionable guidance on what to do next."},
+    {l:"Scale of Problem",v:"$3.4B lost to elder fraud annually in the US. Average victim loses $35,000. Financial exploitation is the fastest-growing form of elder abuse."},
+    {l:"Potential Partners",v:"Carefull (getcarefull.com 🟡 — purpose-built for elder financial safety), EverSafe (eversafe.com 🟡), Plaid (plaid.com ✅ — underlying data layer).",partner:true},
+    {l:"Differentiator",v:"Bundling financial fraud protection into a mobile plan is unprecedented. For families worried about elderly relatives being scammed, this feature alone drives plan selection."},
+  ]},
+  {icon:"📟",title:"9. SOS Pendant & Wearable Integration",tagline:"Emergency response even when the phone is out of reach",details:[
+    {l:"What",v:"Pairs Medical Guardian pendants, Withings ScanWatch smartwatches, or Garmin inReach satellite devices with CareConnect. A single button press or automatic fall detection triggers your full emergency response stack."},
+    {l:"Integration Model",v:"Device SOS press or fall event → device manufacturer API/webhook → CareConnect platform → RapidSOS (emergency dispatch with health profile) + Twilio (instant family SMS + voice alerts). The device is the trigger; your platform is the response engine."},
+    {l:"Withings ScanWatch",v:"Best starting point — reuses the Withings API already in your health stack. Fall detection events are an additional webhook. Medical-grade automatic fall detection + ECG + SpO2 + health metrics in one device."},
+    {l:"Medical Guardian",v:"Leading dedicated PERS brand — MGMove smartwatch, cellular pendant, home base station. Strong trust signal for elderly customers. B2B/reseller programme at mguardian.com/partners."},
+    {l:"Garmin inReach",v:"Two-way satellite SOS — works anywhere on earth, no cellular coverage needed. Ideal for Premier tier active seniors who travel, hike, or live rurally. Confirmed API at explore.garmin.com/inReach/api."},
+    {l:"Potential Partners",v:"Withings (developer.withings.com ✅ — already integrated), Medical Guardian (mguardian.com/partners 🟡), MobileHelp (mobilehelp.com 🟡), Garmin inReach API (explore.garmin.com ✅).",partner:true},
+    {l:"Differentiator",v:"No MVNO includes pendant/wearable SOS integration. Closes the critical safety gap when the phone is in another room — the most common scenario in real emergencies."},
+  ]},
+  {icon:"🌍",title:"10. Global Travel eSIM",tagline:"Travel without borders. Stay reachable everywhere.",details:[
+    {l:"What",v:"Global eSIM activates automatically when the member lands in a new country. Coverage in 200+ countries. No roaming charges, no manual SIM swaps, no configuration needed."},
+    {l:"Why Seniors Specifically",v:"Retirees travel more than any other demographic. Being unreachable abroad is a major family anxiety. An always-on global connection addresses this directly."},
+    {l:"Family Alerts",v:"Automatic check-in message sent to family when the senior lands in a new country. Location sharing continues uninterrupted across borders."},
+    {l:"Travel Insurance Bundle",v:"Allianz Partners travel insurance bundled with Premier plan. Covers medical emergencies abroad, trip cancellation, lost luggage, and emergency evacuation."},
+    {l:"Potential Partners",v:"Airalo (partners.airalo.com ✅ — confirmed reseller API), Allianz Partners (allianzpartners.com 🟡 — embedded insurance model).",partner:true},
+    {l:"Differentiator",v:"Seamless global connectivity + travel insurance in one plan. Families worry less. Seniors travel more confidently."},
+  ]},
+  {icon:"🏠",title:"11. Smart Home Integration",tagline:"Your home, working quietly in the background",details:[
+    {l:"What",v:"Control smart home devices — lights, locks, thermostat — from within the CareConnect app. Motion sensors provide passive safety monitoring without the senior having to do anything."},
+    {l:"Passive Safety",v:"If no motion is detected in the home for an unusual period, family caregivers receive a gentle alert. No wearable required. No behaviour change needed."},
+    {l:"Fall Prevention",v:"Smart lighting activated automatically at night to prevent falls — the leading cause of injury death in adults over 65."},
+    {l:"Voice Control",v:"Alexa Skills Kit integration — 'Alexa, call my daughter', 'Alexa, turn on the kitchen light', 'Alexa, remind me to take my medication at 2pm'."},
+    {l:"Potential Partners",v:"SmartThings (developer.smartthings.com ✅), Amazon Alexa Skills Kit (developer.amazon.com ✅), Google Cloud TTS (cloud.google.com ✅).",partner:true},
+    {l:"Differentiator",v:"Smart home as a passive safety layer — not a gadget feature. Motion monitoring turns the home into a silent guardian without any effort from the senior."},
+  ]},
+];
+
+document.addEventListener("DOMContentLoaded",()=>{
+  const c=document.getElementById("feature-slides");
+  features.forEach((f,fi)=>{
+    const div=document.createElement("div");
+    div.className="slide";
+    div.innerHTML=`
+      <div class="feature">
+        <div class="feat-header"><span class="icon">${f.icon}</span><h2>${f.title}</h2></div>
+        <div class="feat-tagline">${f.tagline}</div>
+        <div class="feat-details">
+          ${f.details.map(d=>`
+            <div class="feat-row ${d.partner?"partner":"normal"}">
+              <div class="lbl">${d.l.toUpperCase()}</div>
+              <div class="val">${d.v}</div>
+            </div>`).join("")}
+        </div>
+      </div>
+      <div class="slide-num">${fi+5} / ${TOTAL}</div>`;
+    c.appendChild(div);
+  });
+});
+</script>
+<div id="feature-slides"></div>
+
+<!-- SLIDE 16: SUMMARY -->
+<div class="slide">
+  <div class="summary">
+    <h2>Feature Bundle Summary</h2>
+    <table>
+      <thead><tr><th>#</th><th>Feature</th><th>Available In</th><th>Type</th><th>Key Partners</th></tr></thead>
+      <tbody>
+        <tr><td class="td-num">01</td><td class="td-name">Emergency SOS & Location</td><td class="td-plans">All Plans</td><td class="td-type"><span>API</span></td><td class="td-partners">RapidSOS, What3Words, Twilio</td></tr>
+        <tr><td class="td-num">02</td><td class="td-name">Scam & Fraud Protection</td><td class="td-plans">All Plans</td><td class="td-type"><span>API</span></td><td class="td-partners">Hiya, First Orion, Carefull</td></tr>
+        <tr><td class="td-num">03</td><td class="td-name">Medication Reminders + GoodRx</td><td class="td-plans">All Plans</td><td class="td-type"><span>Partner</span></td><td class="td-partners">Medisafe, GoodRx</td></tr>
+        <tr><td class="td-num">04</td><td class="td-name">Family Connectivity Hub</td><td class="td-plans">Comfort + Premier</td><td class="td-type"><span>API</span></td><td class="td-partners">Google Maps Platform, Twilio</td></tr>
+        <tr><td class="td-num">05</td><td class="td-name">Telehealth On-Demand</td><td class="td-plans">Comfort + Premier</td><td class="td-type"><span>Partner</span></td><td class="td-partners">Teladoc, MDLive</td></tr>
+        <tr><td class="td-num">06</td><td class="td-name">Brain Fitness</td><td class="td-plans">Comfort + Premier</td><td class="td-type"><span>Licence</span></td><td class="td-partners">BrainHQ, Lumosity</td></tr>
+        <tr><td class="td-num">07</td><td class="td-name">Health Device Sync</td><td class="td-plans">Comfort + Premier</td><td class="td-type"><span>API</span></td><td class="td-partners">Withings, CarePredict</td></tr>
+        <tr><td class="td-num">08</td><td class="td-name">Financial Safety Monitoring</td><td class="td-plans">Comfort + Premier</td><td class="td-type"><span>Partner</span></td><td class="td-partners">Carefull, EverSafe, Plaid</td></tr>
+        <tr><td class="td-num">09</td><td class="td-name">SOS Pendant & Wearable Integration</td><td class="td-plans">All Plans</td><td class="td-type"><span>API + B2B</span></td><td class="td-partners">Withings, Medical Guardian, Garmin</td></tr>
+        <tr><td class="td-num">10</td><td class="td-name">Global Travel eSIM</td><td class="td-plans">Premier</td><td class="td-type"><span>Reseller API</span></td><td class="td-partners">Airalo, Allianz Partners</td></tr>
+        <tr><td class="td-num">11</td><td class="td-name">Smart Home Integration</td><td class="td-plans">Premier</td><td class="td-type"><span>API</span></td><td class="td-partners">SmartThings, Alexa Skills</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="slide-num">16 / 19</div>
+</div>
+
+<!-- SLIDE 17: COMPARISON -->
+<div class="slide">
+  <div style="padding:28px 32px;min-height:540px;display:flex;flex-direction:column">
+    <h2 style="font-size:22px;font-weight:800;color:#fff;text-align:center;margin-bottom:4px">CareConnect Premier vs. The Rest</h2>
+    <p style="font-size:11px;color:#64748b;text-align:center;margin-bottom:14px">Based on Premier plan ($160/mo) — all features at maximum tier</p>
+    <table style="width:100%;border-collapse:collapse">
+      <thead><tr style="border-bottom:2px solid #0d9488">
+        <th style="padding:7px 9px;text-align:left;font-size:10.5px;color:#0d9488;font-weight:700">Feature</th>
+        <th style="padding:7px 9px;text-align:center;font-size:10.5px;color:#64748b;font-weight:700">Regular Carriers</th>
+        <th style="padding:7px 9px;text-align:center;font-size:10.5px;color:#14b8a6;font-weight:700;background:rgba(13,148,136,0.06)">CareConnect Premier</th>
+        <th style="padding:7px 9px;text-align:center;font-size:10.5px;color:#64748b;font-weight:700">Buying Separately</th>
+      </tr></thead>
+      <tbody>
+        <tr style="border-bottom:1px solid rgba(255,255,255,.05)"><td style="padding:5px 9px;font-size:11.5px;font-weight:600;color:#fff">Emergency SOS to 911</td><td style="padding:5px 9px;font-size:11px;color:#64748b;text-align:center">Basic 911 only</td><td style="padding:5px 9px;text-align:center;background:rgba(13,148,136,0.04)"><span style="color:#10b981;font-weight:700;font-size:11px">✓ RapidSOS + family alert</span></td><td style="padding:5px 9px;font-size:11px;color:#64748b;text-align:center">$25–40/mo (Life Alert)</td></tr>
+        <tr style="border-bottom:1px solid rgba(255,255,255,.05)"><td style="padding:5px 9px;font-size:11.5px;font-weight:600;color:#fff">Scam Call Blocking</td><td style="padding:5px 9px;font-size:11px;color:#64748b;text-align:center">Basic filtering</td><td style="padding:5px 9px;text-align:center;background:rgba(13,148,136,0.04)"><span style="color:#10b981;font-weight:700;font-size:11px">✓ AI-powered, real-time</span></td><td style="padding:5px 9px;font-size:11px;color:#64748b;text-align:center">$5–10/mo</td></tr>
+        <tr style="border-bottom:1px solid rgba(255,255,255,.05)"><td style="padding:5px 9px;font-size:11.5px;font-weight:600;color:#fff">Medication Reminders</td><td style="padding:5px 9px;font-size:11px;color:#64748b;text-align:center">✕</td><td style="padding:5px 9px;text-align:center;background:rgba(13,148,136,0.04)"><span style="color:#10b981;font-weight:700;font-size:11px">✓ + caregiver alerts</span></td><td style="padding:5px 9px;font-size:11px;color:#64748b;text-align:center">$3–8/mo</td></tr>
+        <tr style="border-bottom:1px solid rgba(255,255,255,.05)"><td style="padding:5px 9px;font-size:11.5px;font-weight:600;color:#fff">Telehealth</td><td style="padding:5px 9px;font-size:11px;color:#64748b;text-align:center">✕</td><td style="padding:5px 9px;text-align:center;background:rgba(13,148,136,0.04)"><span style="color:#10b981;font-weight:700;font-size:11px">✓ Unlimited visits</span></td><td style="padding:5px 9px;font-size:11px;color:#64748b;text-align:center">$30–75/visit</td></tr>
+        <tr style="border-bottom:1px solid rgba(255,255,255,.05)"><td style="padding:5px 9px;font-size:11.5px;font-weight:600;color:#fff">Family Dashboard</td><td style="padding:5px 9px;font-size:11px;color:#64748b;text-align:center">✕</td><td style="padding:5px 9px;text-align:center;background:rgba(13,148,136,0.04)"><span style="color:#10b981;font-weight:700;font-size:11px">✓ Real-time, two-way</span></td><td style="padding:5px 9px;font-size:11px;color:#64748b;text-align:center">$15–20/mo</td></tr>
+        <tr style="border-bottom:1px solid rgba(255,255,255,.05)"><td style="padding:5px 9px;font-size:11.5px;font-weight:600;color:#fff">Financial Safety</td><td style="padding:5px 9px;font-size:11px;color:#64748b;text-align:center">✕</td><td style="padding:5px 9px;text-align:center;background:rgba(13,148,136,0.04)"><span style="color:#10b981;font-weight:700;font-size:11px">✓ 24/7 monitoring</span></td><td style="padding:5px 9px;font-size:11px;color:#64748b;text-align:center">$9–20/mo</td></tr>
+        <tr style="border-bottom:1px solid rgba(255,255,255,.05)"><td style="padding:5px 9px;font-size:11.5px;font-weight:600;color:#fff">Companion Service</td><td style="padding:5px 9px;font-size:11px;color:#64748b;text-align:center">✕</td><td style="padding:5px 9px;text-align:center;background:rgba(13,148,136,0.04)"><span style="color:#10b981;font-weight:700;font-size:11px">✓ Papa Pals included</span></td><td style="padding:5px 9px;font-size:11px;color:#64748b;text-align:center">$30–60/mo</td></tr>
+        <tr style="border-bottom:1px solid rgba(255,255,255,.05)"><td style="padding:5px 9px;font-size:11.5px;font-weight:600;color:#fff">Global Travel eSIM</td><td style="padding:5px 9px;font-size:11px;color:#64748b;text-align:center">✕ (roaming charges)</td><td style="padding:5px 9px;text-align:center;background:rgba(13,148,136,0.04)"><span style="color:#10b981;font-weight:700;font-size:11px">✓ 200+ countries</span></td><td style="padding:5px 9px;font-size:11px;color:#64748b;text-align:center">$10–20/mo</td></tr>
+        <tr style="border-bottom:1px solid rgba(255,255,255,.05)"><td style="padding:5px 9px;font-size:11.5px;font-weight:600;color:#fff">Smart Home Safety</td><td style="padding:5px 9px;font-size:11px;color:#64748b;text-align:center">✕</td><td style="padding:5px 9px;text-align:center;background:rgba(13,148,136,0.04)"><span style="color:#10b981;font-weight:700;font-size:11px">✓ Passive monitoring</span></td><td style="padding:5px 9px;font-size:11px;color:#64748b;text-align:center">$20–40/mo</td></tr>
+        <tr><td style="padding:7px 9px;font-size:12px;font-weight:700;color:#fff">Estimated Total Cost</td><td style="padding:7px 9px;font-size:12px;font-weight:700;color:#94a3b8;text-align:center">$50–80/mo</td><td style="padding:7px 9px;text-align:center;background:rgba(13,148,136,0.04)"><span style="color:#10b981;font-size:14px;font-weight:800">$160/mo</span></td><td style="padding:7px 9px;font-size:12px;font-weight:700;color:#94a3b8;text-align:center">$350–600/mo+</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="slide-num">17 / 19</div>
+</div>
+
+<!-- SLIDE 18: PRIVACY PROMISE -->
+<div class="slide">
+  <div style="padding:40px;min-height:540px;display:flex;flex-direction:column;justify-content:center">
+    <div style="display:flex;align-items:center;gap:14px;margin-bottom:10px">
+      <div style="width:52px;height:52px;border-radius:50%;background:rgba(13,148,136,0.12);border:1px solid rgba(13,148,136,0.3);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0">🔒</div>
+      <div>
+        <h2 style="font-size:26px;font-weight:800;color:#fff">We Never See Your Payment Details</h2>
+        <p style="font-size:13px;color:#0d9488;font-weight:600;margin-top:3px">Privacy-first from sign-up to billing — especially important for our members.</p>
+      </div>
+    </div>
+    <p style="font-size:13px;color:#94a3b8;max-width:640px;line-height:1.6;margin:16px 0 28px">Trust is everything for our members and their families. We've built our entire payment and data model around minimal collection — your payment details never touch our systems.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+      <div style="background:rgba(13,148,136,0.06);border:1px solid rgba(13,148,136,0.15);border-left:3px solid #0d9488;border-radius:14px;padding:18px">
+        <div style="font-size:20px;margin-bottom:8px">💳</div>
+        <div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:5px">No Card Data Stored</div>
+        <div style="font-size:12px;color:#94a3b8;line-height:1.55">Payments go directly to our PCI-DSS Level 1 processor. We never receive, store, or log card details — not even temporarily.</div>
+      </div>
+      <div style="background:rgba(13,148,136,0.06);border:1px solid rgba(13,148,136,0.15);border-left:3px solid #0d9488;border-radius:14px;padding:18px">
+        <div style="font-size:20px;margin-bottom:8px">👤</div>
+        <div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:5px">Minimal Account Data</div>
+        <div style="font-size:12px;color:#94a3b8;line-height:1.55">We collect only what's needed to provide your service. Health data stays on your device or with your chosen health partners — never sold.</div>
+      </div>
+      <div style="background:rgba(13,148,136,0.06);border:1px solid rgba(13,148,136,0.15);border-left:3px solid #0d9488;border-radius:14px;padding:18px">
+        <div style="font-size:20px;margin-bottom:8px">🚫</div>
+        <div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:5px">Zero Data Selling</div>
+        <div style="font-size:12px;color:#94a3b8;line-height:1.55">Health data, location history, medication schedules — none of it is ever sold or shared with advertisers or third parties.</div>
+      </div>
+      <div style="background:rgba(13,148,136,0.06);border:1px solid rgba(13,148,136,0.15);border-left:3px solid #0d9488;border-radius:14px;padding:18px">
+        <div style="font-size:20px;margin-bottom:8px">🏦</div>
+        <div style="font-size:13px;font-weight:700;color:#fff;margin-bottom:5px">HIPAA + PCI-DSS Compliant</div>
+        <div style="font-size:12px;color:#94a3b8;line-height:1.55">Health data handled under HIPAA. Payment processing under PCI-DSS Level 1 — the same standard as global banks.</div>
+      </div>
+    </div>
+  </div>
+  <div class="slide-num">18 / 19</div>
+</div>
+
+<!-- SLIDE 19: CLOSING -->
+<div class="slide">
+  <div class="closing">
+    <h2>Why CareConnect Wins</h2>
+    <div class="close-list">
+      <div class="close-item"><span class="icon">🎯</span><div><div class="head">Purpose-Built Market</div><div class="desc">65+ is the fastest-growing demographic in the US — 58M people, wealthiest per capita, willing to pay for genuine value and peace of mind</div></div></div>
+      <div class="close-item"><span class="icon">👨‍👩‍👧</span><div><div class="head">Two Customers, One Sale</div><div class="desc">Adult children buy plans for parents. Word-of-mouth between caregivers is the most powerful acquisition channel in this demographic</div></div></div>
+      <div class="close-item"><span class="icon">🔗</span><div><div class="head">Partnership-First Architecture</div><div class="desc">RapidSOS, Teladoc, Withings, Papa, Airalo — all best-in-class partners. No heavy R&D. Fast to market, credible from day one</div></div></div>
+      <div class="close-item"><span class="icon">📈</span><div><div class="head">Low Churn Model</div><div class="desc">Health and safety services create deep daily habits. Members who use medication reminders and telehealth churn at a fraction of standard MVNO rates</div></div></div>
+      <div class="close-item"><span class="icon">🏆</span><div><div class="head">No Direct Competitor</div><div class="desc">No MVNO combines emergency response + health + companionship + financial safety in one plan. First mover in a $200B+ senior care market</div></div></div>
+    </div>
+  </div>
+  <div class="slide-num">19 / 19</div>
+</div>
+
+</body>
+</html>
